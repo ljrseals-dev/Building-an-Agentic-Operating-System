@@ -13,7 +13,7 @@
 
 A specification-first guide to building AI agents you can trust. It expands the **agentic-os-v1** kernel, whose test for trust is four artifacts: a **named owner**, a **versioned prompt**, a **runnable eval suite**, and a **recorded pass rate**.
 
-Inside: ten invariants, the four-layer architecture (Prompt, Tools, Harness, Evaluator), research / analysis / assistance process types, contracts, escalation, a code-enforced approval gate, and agent memory as an attack surface. 26 chapters, 5 appendices, 6 diagrams, about 30,000 words, 172 pages at 6×9 in.
+Inside: ten invariants, the four-layer architecture (Prompt, Tools, Harness, Evaluator), research / analysis / assistance process types, contracts, escalation, a code-enforced approval gate, and agent memory as an attack surface. 26 chapters, 5 appendices, 5 diagrams, about 30,000 words, 172 pages at 6×9 in.
 
 ## Publication files (Kindle Direct Publishing)
 
@@ -47,8 +47,8 @@ Rebuild: `scripts/build_all.sh` (needs pandoc, XeLaTeX, librsvg, poppler, ImageM
 
 Pinned to the commits the text was written against:
 
-- [`ljrseals-dev/Agentic-OS`](https://github.com/ljrseals-dev/Agentic-OS), commit `c8b3913`: offline, fixture-backed evaluation suite.
-- [`ljrseals-dev/Agentic-OS-Gate`](https://github.com/ljrseals-dev/Agentic-OS-Gate), commit `4f1163c`: code-enforced approval gate.
+- [`ljrseals-dev/Agentic-OS`](https://github.com/ljrseals-dev/Agentic-OS), v1.1 tag or commit to be set (earlier text was written against `c8b3913`): the kernel reference implementation, now merged with the gate.
+- [`ljrseals-dev/Agentic-OS-Gate`](https://github.com/ljrseals-dev/Agentic-OS-Gate), commit `4f1163c`: code-enforced approval gate (since merged into the kernel repository).
 - [`ljrseals-dev/hierarchical-memory-agent`](https://github.com/ljrseals-dev/hierarchical-memory-agent), commit `c5dfa1e`: three-operator memory system.
 
 ## Authors
@@ -61,7 +61,7 @@ Together, as father and daughter, they wrote the kernel and this book.
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Zenodo release preparation is documented in [`zenodo/SUBMISSION-GATE.md`](zenodo/SUBMISSION-GATE.md) and [`zenodo/RELEASE-CHECKLIST.md`](zenodo/RELEASE-CHECKLIST.md). **No release is authorized yet:** the authors must approve the manuscript changes, resolve the publication rights/license and actual publication date, and complete the author checklist before enabling the repository in Zenodo and creating a GitHub release. The Zenodo metadata template is intentionally non-depositable until those decisions are made.
+See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Releases are archived on Zenodo once the repository is connected: sign in at zenodo.org with GitHub, switch this repository on, then publish a GitHub release tagged `v1.0.0`.
 
 ## Credits and vendor citations
 

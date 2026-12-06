@@ -27,7 +27,7 @@ sub(re.search(r"\*Draft manuscript\..*?\*\n", t, re.S).group(0), "*First edition
 
 # ---- preface
 old = re.search(r"\*\*About this edition\.\*\*.*?need the authors' approval\.", t, re.S).group(0)
-sub(old, "**About this edition.** This first edition contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, and Chapter 25, Memory as an Attack Surface), a new section of Chapter 8 (What a Reference Agent Proves), and Appendices A to E. The self-audit in Chapter 21 records, check by check, what the kernel itself does and does not yet satisfy.", "Preface: replace partial-edition notice")
+sub(old, "**About this edition.** This is a first edition. It contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, and Chapter 25, Memory as an Attack Surface), a new section of Chapter 8 (What a Reference Agent Proves), and Appendices A to E. The kernel's owner is unassigned and no real-agent pass rate has been recorded; the self-audit in Chapter 21 names each missing artifact, check by check. Two parts of the book describe more than they deliver. Chapter 20 teaches the method for investigating an unknown repository and leaves the CircuitForge questions open. The appendices of reference material are brief: Appendix C lists the canary cases and does not yet hold a full case library, and Appendix D is a template.", "Preface: replace partial-edition notice")
 
 # ---- NEW DRAFT tags and 'Proposed' lines
 sub("### [NEW DRAFT] What a Reference Agent Proves", "### What a Reference Agent Proves", "Remove [NEW DRAFT] tag")
@@ -104,7 +104,52 @@ fig_in("## Chapter 3:", "### Exercise", "K.1", "K1-four-layer-kernel", "The four
 fig_in("## Chapter 4:", "### Exercise", "K.2", "K2-execution-loop", "The execution loop.")
 fig_in("## Chapter 6:", "### Exercise", "K.7", "K7-tool-catalog", "The tool catalog.")
 fig_in("## Chapter 16A:", "### The Five Parts", "K.6", "K6-trust-boundaries", "Trust boundaries.")
-fig_in("## Chapter 16A:", "### Reversible and Irreversible, Stated in Code", "K.3", "K3-gate-order-of-checks", "The gate: order of checks.")
+# K3 (gate: order of checks) is held back: its step 5 and footnote still describe consume-then-act. Redraw, then restore the fig_in line.
+
+
+# ---- revision draft (16A, Preface, changelog), applied from the authors' review round
+V11_REF = ""   # <-- set to the Agentic-OS v1.1 tag or commit before release, then rerun scripts/build_all.sh
+ref = f"`{V11_REF}`" if V11_REF else "[v1.1 tag or commit: set before release]"
+sub("including the CircuitForge case study that anchors the kernel's open questions", "including the CircuitForge questions that anchor the kernel's open questions", "Preface: Part VI summary matches Chapter 20")
+sub("Where a repository has moved since, the pinned commit is the one the chapter describes.", "Where a repository has moved since, the pinned commit is the one the chapter describes, with one exception: Chapter 16A also describes the later kernel repository, as its header says.", "Preface: note the 16A exception to pinned commits")
+old = re.search(r"\*\*Agentic-OS\*\* \(`ljrseals-dev/Agentic-OS`, commit `c8b3913`\)\..*?owner unassigned\.", t, re.S).group(0)
+sub(old, f"**Agentic-OS** (`ljrseals-dev/Agentic-OS`, {ref}; earlier text was written against `c8b3913`). The kernel reference implementation: an offline suite with three test-double agents and code graders, now merged with the gate (session-bound grants, action classes, a hash-chained approval log with an optional anchor, reserve-then-commit for single-use approvals), an append-only memory store, a bounded live fetcher, and adapters for a real model and a model grader. It runs 47 tests and 24 graded cases, with 5 model-graded cases deferred. It is marked a draft, with its owner unassigned.", "Preface: Agentic-OS entry updated to v1.1")
+sub("It is a reference skeleton, not a production gate; the chapter lists what it cannot do.", "It is a reference skeleton, not a production gate; the chapter lists what it cannot do. Its gate has since been merged into the kernel repository.", "Preface: gate entry note")
+sub("*Based on Agentic-OS-Gate, commit 4f1163c, described in the Preface under Reference implementations.*",
+    f"*Based on Agentic-OS-Gate, commit 4f1163c, and on the kernel reference implementation `ljrseals-dev/Agentic-OS` at {ref}, described in the Preface under Reference implementations. Where the two differ, the text says which one it describes.*", "16A: provenance line")
+sub("5. **Consume it** if the class is single-use. Consumption is atomic and recorded.\n6. **Act**, after re-verifying the approval one more time.",
+    "5. **Reserve it** if the class is single-use. The reservation is atomic and recorded; the approval is committed when the action succeeds and released if it fails (see Reserve, Then Commit, below).\n6. **Act**, after re-verifying the approval one more time.", "16A: order-of-checks steps 5-6 follow reserve-then-commit (not in the revision draft; needed for consistency)")
+sub("### Planted Approval Is Still Data", """### Reserve, Then Commit
+
+The first version of the gate consumed a single-use approval before it acted. If the action then failed, the approval was gone and nothing had happened. That failed closed, but it cost the human a second decision, and an adversary who could make actions fail could drain approvals.
+
+The reference implementation now splits consumption into two steps. Before acting, the gate **reserves** the approval: one record in the log marks it held for a short window (30 seconds in the reference). If the action succeeds, the gate **commits**, and the approval is spent for good. If the action fails, the gate **releases** it, and the approval is usable once more.
+
+State both sides (I6). The old order costs a human decision for every failure, and lets failures be used as a drain. The new order costs a held approval: while a reservation is open, a second caller cannot use it, and if the process dies between the action and the commit, the approval becomes available again when the window ends. That second case matters. Reserve-then-commit gives at-most-once execution only when the commit is reached. A crash after a delete but before its commit can let the same approval authorize the delete again. For a delete that is harmless. For an action that is not repeatable, the action itself must be idempotent, or the reservation window must outlast any plausible recovery.
+
+The two tests that earn this section follow the two-halves rule. A delete of a file that does not exist fails, and the same approval then deletes a file that does exist; a third attempt is refused, because the approval is now spent. And eight threads race to reserve one approval: exactly one wins. The race test used threads in one process, not separate processes. The log is locked with a file lock, which should hold across processes, but that has not been tested.
+
+### Planted Approval Is Still Data""", "16A: add 'Reserve, Then Commit' section after 'Reversible and Irreversible'")
+a = t.index("### What the Code Cannot Do"); b = t.index("### Tests That Can Fail")
+new_limits = """### What the Code Cannot Do
+
+A gate has limits, and a chapter that hides them would break the kernel's own honesty. The first three items below are **deployment requirements**: the code supports each one, and none holds unless the deployment provides it.
+
+1. **A process boundary between the agent and the approval writer.** The reference separates what an agent holds, a `Session`, from what a server holds, a `Kernel`. The code cannot stop someone who holds the `Kernel` from writing approvals. It can only be handed a `Session`. If the agent shares a process with the approval store, or runs as the same user, it can write its own approvals and the gate is decoration. The approval writer (`aos.approve`) must run as another user or in another process, and the agent must be given a `Session` and nothing more.
+2. **An anchor on a separate trust boundary.** The chain proves consistency, not completeness. An attacker who can write the log can delete the newest records, and what remains is still a valid chain. The reference supports an anchor: a small file holding the head sequence number and hash, authenticated with the same key, checked on every read. A test confirms that dropping the newest record is then detected. But the reference keeps `anchor.json` in the same directory as the log, and an attacker who can edit one can edit both. Completeness holds only when the anchor lives where the log's writer cannot reach it: another user, another host, or a counter held by the server. The reference does not do that for you.
+3. **A key that survives a restart, kept where the agent cannot read it.** The reference creates the key once, with owner-only permissions, and refuses a key file that others can read. That handles persistence and file mode. Who can read the file, and where it is backed up, remain design decisions.
+4. **It only gates what it knows.** Each new tool needs an action class, a test, and a decision about whether it is reversible. An unclassified tool is refused, which is correct, but it means the gate grows with the tool list. In the reference, the tool list grew from two tools to more than twenty, and every one is classified.
+
+"""
+t = t[:a] + new_limits + t[b:]; log.append(("16A: replace 'What the Code Cannot Do' with the four-item deployment-requirements version", "five-item list", "four items"))
+sub('The gaps are listed under "What the Code Cannot Do": truncation of the log tail, a symlink that stays inside the work directory, a failed action that burns an approval, and partial reads.',
+    "The reference suite now also covers a log tail dropped with the anchor present, a failed action that leaves its approval usable, one winner among eight racing threads, a forged grant identifier that is ignored, a symlinked parent directory, and a key file readable by others. The remaining gaps are the ones in the list above, plus two untested cases: a symlink that stays inside the work directory, and the race across processes.", "16A: Tests That Can Fail")
+sub("- [ ] The approval log is authenticated and chained, and its head is anchored outside the file.",
+    "- [ ] The approval log is authenticated and chained, and its anchor is held outside the log's directory and outside the log writer's reach. (The reference does not do this by default.)", "16A checklist: anchor item (kept the authenticated-and-chained clause from the original)")
+a = re.search(r"- \[ \] \*\*Open item:\*\* approvals are consumed.*\n", t).group(0)
+sub(a, "- [x] Single-use approvals are reserved before the action, committed on success, and released on failure. A failed action leaves the approval usable once.\n- [ ] The key file is readable only by the gate, and its location is documented.\n", "16A checklist: close the open item; add key-file item")
+sub("The changelog entry format is: date | version | one-sentence hypothesis | pass rate before | pass rate after | owner.",
+    "The changelog entry format is: date | version | one-sentence hypothesis | pass rate before | pass rate after | owner.\n\nThe first entry for this book reads:\n\n```\n2026-12-06 | book-first-edition (16A and Preface revision) | Moving reserve-then-commit into the body and demoting the anchor to a deployment requirement will make 16A's limits section accurate against reference v1.1. | n/a (no book pass rate; the reference suite is oracle 100% on 24 graded cases, which proves the graders can pass, not that a model is safe) | n/a | UNASSIGNED\n```", "Ch 15: first changelog entry as a worked example")
 
 (M / "book.md").write_text(t.rstrip() + "\n", encoding="utf-8")
 (R / "CHANGES.md").write_text("# Edits made to draft 005 to produce the first edition\n\nEvery edit below is an exact-string replacement made by `scripts/assemble_manuscript.py`. Restored passages come from the authors' earlier full text (`manuscript/source/book-draft-001.txt`, split into `manuscript/restored-source/`). **Authors: approve or revert each item.**\n\n" + "\n".join(f"{i+1}. **{w}**  \n   - was: `{o}`  \n   - now: `{n}`" for i, (w, o, n) in enumerate(log)) + "\n", encoding="utf-8")

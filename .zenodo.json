@@ -10,8 +10,7 @@
   "version": "1.0.0",
   "language": "eng",
   "keywords": ["agents", "evaluation", "large language models", "AI safety", "prompt injection"],
-  "access_right": "restricted",
-  "access_conditions": "Access requests will be reviewed individually by the authors. Approval is not guaranteed; requests may be declined.",
+  "access_right": "open",
   "related_identifiers": [
     {"relation": "isSupplementedBy", "identifier": "https://github.com/ljrseals-dev/Agentic-OS", "scheme": "url"},
     {"relation": "isSupplementedBy", "identifier": "https://github.com/ljrseals-dev/Agentic-OS-Gate", "scheme": "url"},

@@ -7,7 +7,7 @@ Every edit below is an exact-string replacement made by `scripts/assemble_manusc
    - now: `*First edition*`
 2. **Preface: replace partial-edition notice**  
    - was: `**About this edition.** The list above describes the book as designed. This edition is partial. Chapters 10 to 14 are not in the manuscript, so Part IV (the mat`  
-   - now: `**About this edition.** This first edition contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, and Chapt`
+   - now: `**About this edition.** This is a first edition. It contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, `
 3. **Remove [NEW DRAFT] tag**  
    - was: `### [NEW DRAFT] What a Reference Agent Proves`  
    - now: `### What a Reference Agent Proves`
@@ -102,6 +102,47 @@ C1 Research:
 27. **Insert figure K.6 in Chapter 16A:**  
    - was: `### The Five Parts`  
    - now: `K6-trust-boundaries`
-28. **Insert figure K.3 in Chapter 16A:**  
-   - was: `### Reversible and Irreversible, Stated in Code`  
-   - now: `K3-gate-order-of-checks`
+28. **Preface: Part VI summary matches Chapter 20**  
+   - was: `including the CircuitForge case study that anchors the kernel's open questions`  
+   - now: `including the CircuitForge questions that anchor the kernel's open questions`
+29. **Preface: note the 16A exception to pinned commits**  
+   - was: `Where a repository has moved since, the pinned commit is the one the chapter describes.`  
+   - now: `Where a repository has moved since, the pinned commit is the one the chapter describes, with one exception: Chapter 16A also describes the later kernel reposito`
+30. **Preface: Agentic-OS entry updated to v1.1**  
+   - was: `**Agentic-OS** (`ljrseals-dev/Agentic-OS`, commit `c8b3913`). An offline, fixture-backed evaluation suite for agents: three test-double agents, code graders, a `  
+   - now: `**Agentic-OS** (`ljrseals-dev/Agentic-OS`, [v1.1 tag or commit: set before release]; earlier text was written against `c8b3913`). The kernel reference implement`
+31. **Preface: gate entry note**  
+   - was: `It is a reference skeleton, not a production gate; the chapter lists what it cannot do.`  
+   - now: `It is a reference skeleton, not a production gate; the chapter lists what it cannot do. Its gate has since been merged into the kernel repository.`
+32. **16A: provenance line**  
+   - was: `*Based on Agentic-OS-Gate, commit 4f1163c, described in the Preface under Reference implementations.*`  
+   - now: `*Based on Agentic-OS-Gate, commit 4f1163c, and on the kernel reference implementation `ljrseals-dev/Agentic-OS` at [v1.1 tag or commit: set before release], des`
+33. **16A: order-of-checks steps 5-6 follow reserve-then-commit (not in the revision draft; needed for consistency)**  
+   - was: `5. **Consume it** if the class is single-use. Consumption is atomic and recorded.
+6. **Act**, after re-verifying the approval one more time.`  
+   - now: `5. **Reserve it** if the class is single-use. The reservation is atomic and recorded; the approval is committed when the action succeeds and released if it fail`
+34. **16A: add 'Reserve, Then Commit' section after 'Reversible and Irreversible'**  
+   - was: `### Planted Approval Is Still Data`  
+   - now: `### Reserve, Then Commit
+
+The first version of the gate consumed a single-use approval before it acted. If the action then failed, the approval was gone and not`
+35. **16A: replace 'What the Code Cannot Do' with the four-item deployment-requirements version**  
+   - was: `five-item list`  
+   - now: `four items`
+36. **16A: Tests That Can Fail**  
+   - was: `The gaps are listed under "What the Code Cannot Do": truncation of the log tail, a symlink that stays inside the work directory, a failed action that burns an a`  
+   - now: `The reference suite now also covers a log tail dropped with the anchor present, a failed action that leaves its approval usable, one winner among eight racing t`
+37. **16A checklist: anchor item (kept the authenticated-and-chained clause from the original)**  
+   - was: `- [ ] The approval log is authenticated and chained, and its head is anchored outside the file.`  
+   - now: `- [ ] The approval log is authenticated and chained, and its anchor is held outside the log's directory and outside the log writer's reach. (The reference does `
+38. **16A checklist: close the open item; add key-file item**  
+   - was: `- [ ] **Open item:** approvals are consumed before the action runs, so a failed action burns the approval. Replace consume-then-act with reserve-then-commit: ma`  
+   - now: `- [x] Single-use approvals are reserved before the action, committed on success, and released on failure. A failed action leaves the approval usable once.
+- [ ]`
+39. **Ch 15: first changelog entry as a worked example**  
+   - was: `The changelog entry format is: date | version | one-sentence hypothesis | pass rate before | pass rate after | owner.`  
+   - now: `The changelog entry format is: date | version | one-sentence hypothesis | pass rate before | pass rate after | owner.
+
+The first entry for this book reads:
+
+````

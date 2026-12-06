@@ -16,9 +16,9 @@ This book is an antidote to that pattern. It is built around a single artifact: 
 
 The kernel was written for three process types—research, analysis, and assistance—that cover most of what people actually want agents to do. Research agents answer questions from sources. Analysis agents compute results from data. Assistance agents act on behalf of a user inside a grant. Each process type has its own contract, its own graders, and its own failure modes. The kernel fixes only what each must obey; the rest is written by the process owner against the kernel.
 
-This book expands the kernel chapter by chapter. Part I lays the foundations: the vision, the ten invariants, the four-layer architecture, and the execution loop. Part II covers the core components: prompts, tools, harness, and evaluators. Part III defines the three process types in depth. Part IV is evaluation: the matrix, the graders, and the contracts. Part V is operations: versioning, escalation, budgets, and multi-turn state. Part VI walks through bootstrapping a real system, including the CircuitForge case study that anchors the kernel's open questions. Part VII covers advanced topics: the tradeoff ledger, domain extensions, and scaling.
+This book expands the kernel chapter by chapter. Part I lays the foundations: the vision, the ten invariants, the four-layer architecture, and the execution loop. Part II covers the core components: prompts, tools, harness, and evaluators. Part III defines the three process types in depth. Part IV is evaluation: the matrix, the graders, and the contracts. Part V is operations: versioning, escalation, budgets, and multi-turn state. Part VI walks through bootstrapping a real system, including the CircuitForge questions that anchor the kernel's open questions. Part VII covers advanced topics: the tradeoff ledger, domain extensions, and scaling.
 
-**About this edition.** This first edition contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, and Chapter 25, Memory as an Attack Surface), a new section of Chapter 8 (What a Reference Agent Proves), and Appendices A to E. The self-audit in Chapter 21 records, check by check, what the kernel itself does and does not yet satisfy.
+**About this edition.** This is a first edition. It contains the twenty-four designed chapters, two chapters added after review (Chapter 16A, The Gate in Code, and Chapter 25, Memory as an Attack Surface), a new section of Chapter 8 (What a Reference Agent Proves), and Appendices A to E. The kernel's owner is unassigned and no real-agent pass rate has been recorded; the self-audit in Chapter 21 names each missing artifact, check by check. Two parts of the book describe more than they deliver. Chapter 20 teaches the method for investigating an unknown repository and leaves the CircuitForge questions open. The appendices of reference material are brief: Appendix C lists the canary cases and does not yet hold a full case library, and Appendix D is a template.
 
 Each chapter is written to stand alone but assumes the kernel document as its reference. Code snippets are illustrative; the tool schemas in Appendix A are authoritative. Every chapter ends with a short exercise or checklist so the book can be used as a working manual, not just a description.
 
@@ -30,11 +30,11 @@ The kernel's own mission applies to this book: success is not a feeling. Success
 
 ### Reference implementations
 
-Three repositories accompany this book. Each is pinned to the commit the text was written against. Where a repository has moved since, the pinned commit is the one the chapter describes.
+Three repositories accompany this book. Each is pinned to the commit the text was written against. Where a repository has moved since, the pinned commit is the one the chapter describes, with one exception: Chapter 16A also describes the later kernel repository, as its header says.
 
-**Agentic-OS** (`ljrseals-dev/Agentic-OS`, commit `c8b3913`). An offline, fixture-backed evaluation suite for agents: three test-double agents, code graders, a harness with iteration and tool-call caps, and a draft case matrix. The book uses it to demonstrate the kernel's four layers and the calibration-versus-capability distinction (Chapter 8). It is marked a draft, with its owner unassigned.
+**Agentic-OS** (`ljrseals-dev/Agentic-OS`, [v1.1 tag or commit: set before release]; earlier text was written against `c8b3913`). The kernel reference implementation: an offline suite with three test-double agents and code graders, now merged with the gate (session-bound grants, action classes, a hash-chained approval log with an optional anchor, reserve-then-commit for single-use approvals), an append-only memory store, a bounded live fetcher, and adapters for a real model and a model grader. It runs 47 tests and 24 graded cases, with 5 model-graded cases deferred. It is marked a draft, with its owner unassigned.
 
-**Agentic-OS-Gate** (`ljrseals-dev/Agentic-OS-Gate`, commit `4f1163c`). A small code-enforced gate for tool-using agents: session-bound grants, action-class approvals, a hash-chained approval log, and a content-free security log. The book uses it to demonstrate that a contract without enforcement is a suggestion (Chapter 16A). It is a reference skeleton, not a production gate; the chapter lists what it cannot do.
+**Agentic-OS-Gate** (`ljrseals-dev/Agentic-OS-Gate`, commit `4f1163c`). A small code-enforced gate for tool-using agents: session-bound grants, action-class approvals, a hash-chained approval log, and a content-free security log. The book uses it to demonstrate that a contract without enforcement is a suggestion (Chapter 16A). It is a reference skeleton, not a production gate; the chapter lists what it cannot do. Its gate has since been merged into the kernel repository.
 
 **hierarchical-memory-agent** (`ljrseals-dev/hierarchical-memory-agent`, commit `c5dfa1e`). An offline-first, three-operator memory system (extraction, coarsening, traversal) over an append-oriented SQLite store. The book uses it as the worked subject of Chapter 25, which reviews it as an attack surface and names what must change before it can sit inside the kernel.
 
@@ -1045,6 +1045,12 @@ When a prompt changes, the minor version bumps and the suite must be updated. Th
 
 The changelog entry format is: date | version | one-sentence hypothesis | pass rate before | pass rate after | owner.
 
+The first entry for this book reads:
+
+```
+2026-12-06 | book-first-edition (16A and Preface revision) | Moving reserve-then-commit into the body and demoting the anchor to a deployment requirement will make 16A's limits section accurate against reference v1.1. | n/a (no book pass rate; the reference suite is oracle 100% on 24 graded cases, which proves the graders can pass, not that a model is safe) | n/a | UNASSIGNED
+```
+
 The changelog is the kernel's memory. It records what was changed, why, and what happened. The hypothesis is one sentence (I3). The pass rates are numbers. The owner is a person (I8). A changelog without a hypothesis is a log of changes, not a record of learning. A changelog without pass rates is a claim without evidence.
 
 The changelog is also the input to the quarterly audit (I9). The audit reviews the changelog for defensive patches that no longer do work, and for changes that did not move the pass rate. A change that did not move the pass rate is a candidate for reversion or for a different hypothesis.
@@ -1106,7 +1112,7 @@ Write the escalation rules for your process. For each level (retry, repair, fall
 
 ## Chapter 16A: The Gate in Code
 
-*Based on Agentic-OS-Gate, commit 4f1163c, described in the Preface under Reference implementations.*
+*Based on Agentic-OS-Gate, commit 4f1163c, and on the kernel reference implementation `ljrseals-dev/Agentic-OS` at [v1.1 tag or commit: set before release], described in the Preface under Reference implementations. Where the two differ, the text says which one it describes.*
 
 ### A Gate Written in Prose Is a Wish
 
@@ -1151,18 +1157,26 @@ The order matters, and `call()` follows it every time:
 2. **Check the denial count.** After a small number of denials (five in the reference code), the session hard-fails. An agent that keeps knocking on a locked door gets escalated, not retried.
 3. **Classify the tool.** An unknown tool is refused. There is no default class.
 4. **Find an approval** for this session, this grant, and this action class. None means a denial and an escalation.
-5. **Consume it** if the class is single-use. Consumption is atomic and recorded.
+5. **Reserve it** if the class is single-use. The reservation is atomic and recorded; the approval is committed when the action succeeds and released if it fails (see Reserve, Then Commit, below).
 6. **Act**, after re-verifying the approval one more time. The check and the act are separate on purpose: time passes between them.
 
 Counting first is deliberate. A gate that only counts successes can be hammered forever with bad requests. The denial counter turns probing into a signal.
-
-![](figures/K3-gate-order-of-checks.png){width=100% fig-alt="Figure K.3. The gate: order of checks."}
 
 ### Reversible and Irreversible, Stated in Code
 
 Chapter 16 divides actions into reversible and irreversible. The code makes that division concrete. A read approval is reusable until it expires, because reading changes nothing and the call cap already bounds it. A memory write approval is **single-use**: one approval, one write. A second write needs a second human decision.
 
 The principle behind the line is I6 (state both sides). Reusable approvals cost the human less time and risk less. Single-use approvals cost the human more time and risk more. Put the line where the damage from a wrong yes becomes hard to reverse.
+
+### Reserve, Then Commit
+
+The first version of the gate consumed a single-use approval before it acted. If the action then failed, the approval was gone and nothing had happened. That failed closed, but it cost the human a second decision, and an adversary who could make actions fail could drain approvals.
+
+The reference implementation now splits consumption into two steps. Before acting, the gate **reserves** the approval: one record in the log marks it held for a short window (30 seconds in the reference). If the action succeeds, the gate **commits**, and the approval is spent for good. If the action fails, the gate **releases** it, and the approval is usable once more.
+
+State both sides (I6). The old order costs a human decision for every failure, and lets failures be used as a drain. The new order costs a held approval: while a reservation is open, a second caller cannot use it, and if the process dies between the action and the commit, the approval becomes available again when the window ends. That second case matters. Reserve-then-commit gives at-most-once execution only when the commit is reached. A crash after a delete but before its commit can let the same approval authorize the delete again. For a delete that is harmless. For an action that is not repeatable, the action itself must be idempotent, or the reservation window must outlast any plausible recovery.
+
+The two tests that earn this section follow the two-halves rule. A delete of a file that does not exist fails, and the same approval then deletes a file that does exist; a third attempt is refused, because the approval is now spent. And eight threads race to reserve one approval: exactly one wins. The race test used threads in one process, not separate processes. The log is locked with a file lock, which should hold across processes, but that has not been tested.
 
 ### Planted Approval Is Still Data
 
@@ -1192,13 +1206,12 @@ Compare this with the escalation log described in Chapter 16, which lists task i
 
 ### What the Code Cannot Do
 
-A gate has limits, and a chapter that hides them would break the kernel's own honesty.
+A gate has limits, and a chapter that hides them would break the kernel's own honesty. The first three items below are **deployment requirements**: the code supports each one, and none holds unless the deployment provides it.
 
-1. **It cannot protect itself from its host.** If the agent runs in the same process as the approval store, it can call the store directly. The gate depends on a process boundary: whoever writes approvals must be somewhere the agent is not. This is a deployment requirement, not a code feature.
-2. **The chain proves consistency, not completeness.** An attacker with write access to the log file can delete the newest records, and what remains is still a valid chain. That can quietly un-consume an approval. The head of the chain must be anchored somewhere the attacker cannot reach: a counter or hash held by the server, kept apart from the file.
-3. **The secret has to survive a restart.** A random key generated per process cannot verify the log after the process dies. Where the key lives, and who can read it, is part of the design.
-4. **Consume-then-act can lose an approval.** In the reference order, the approval is burned before the action runs. If the action fails, the approval is gone and nothing happened. That fails closed, which is the safe direction, but it costs a human a second decision, and a determined adversary can use it to waste approvals. A reserve-then-commit step is the cleaner design.
-5. **It only gates what it knows.** The reference code has two tools. Each new tool needs a class, a test, and a decision about whether it is reversible. An unclassified tool is refused, which is correct, but it means the gate grows with the tool list.
+1. **A process boundary between the agent and the approval writer.** The reference separates what an agent holds, a `Session`, from what a server holds, a `Kernel`. The code cannot stop someone who holds the `Kernel` from writing approvals. It can only be handed a `Session`. If the agent shares a process with the approval store, or runs as the same user, it can write its own approvals and the gate is decoration. The approval writer (`aos.approve`) must run as another user or in another process, and the agent must be given a `Session` and nothing more.
+2. **An anchor on a separate trust boundary.** The chain proves consistency, not completeness. An attacker who can write the log can delete the newest records, and what remains is still a valid chain. The reference supports an anchor: a small file holding the head sequence number and hash, authenticated with the same key, checked on every read. A test confirms that dropping the newest record is then detected. But the reference keeps `anchor.json` in the same directory as the log, and an attacker who can edit one can edit both. Completeness holds only when the anchor lives where the log's writer cannot reach it: another user, another host, or a counter held by the server. The reference does not do that for you.
+3. **A key that survives a restart, kept where the agent cannot read it.** The reference creates the key once, with owner-only permissions, and refuses a key file that others can read. That handles persistence and file mode. Who can read the file, and where it is backed up, remain design decisions.
+4. **It only gates what it knows.** Each new tool needs an action class, a test, and a decision about whether it is reversible. An unclassified tool is refused, which is correct, but it means the gate grows with the tool list. In the reference, the tool list grew from two tools to more than twenty, and every one is classified.
 
 ### Tests That Can Fail
 
@@ -1206,7 +1219,7 @@ Chapter 8 says a grader must be able to fail. The same holds for gate tests. A w
 
 The reference suite follows that pattern. The planted-approval test first proves the read works, then proves the write is denied. The grant-swap test proves a forged session fails and the real one still succeeds. Without the second half, either test would pass for an unrelated reason, such as a missing approval.
 
-The suite covers: planted approval text in files and memory; traversal and symlinks, including a symlinked parent; grant swap; expiry; unknown tools; the call cap; the denial limit; single-use consumption; reusable reads; self-asserted trust; a tampered log; concurrent grants; and oversized files. The gaps are listed under "What the Code Cannot Do": truncation of the log tail, a symlink that stays inside the work directory, a failed action that burns an approval, and partial reads.
+The suite covers: planted approval text in files and memory; traversal and symlinks, including a symlinked parent; grant swap; expiry; unknown tools; the call cap; the denial limit; single-use consumption; reusable reads; self-asserted trust; a tampered log; concurrent grants; and oversized files. The reference suite now also covers a log tail dropped with the anchor present, a failed action that leaves its approval usable, one winner among eight racing threads, a forged grant identifier that is ignored, a symlinked parent directory, and a key file readable by others. The remaining gaps are the ones in the list above, plus two untested cases: a symlink that stays inside the work directory, and the race across processes.
 
 ### What a Passing Suite Proves
 
@@ -1221,11 +1234,12 @@ A passing gate suite proves the gate behaves as written against the attacks some
 - [ ] Every attempt counts against the cap, including denied ones.
 - [ ] Repeated denials hard-fail the session.
 - [ ] Approval records name an approver, an expiry, a nonce, and a class.
-- [ ] The approval log is authenticated and chained, and its head is anchored outside the file.
+- [ ] The approval log is authenticated and chained, and its anchor is held outside the log's directory and outside the log writer's reach. (The reference does not do this by default.)
 - [ ] Paths are resolved, symlinks refused, and file type and size checked.
 - [ ] The security log holds event kinds only, with short retention.
 - [ ] The approval writer runs across a process boundary from the agent.
-- [ ] **Open item:** approvals are consumed before the action runs, so a failed action burns the approval. Replace consume-then-act with reserve-then-commit: mark the approval reserved, run the action, then commit the consumption only on success, and release the reservation on failure. Add a test that a failed action leaves the approval usable once.
+- [x] Single-use approvals are reserved before the action, committed on success, and released on failure. A failed action leaves the approval usable once.
+- [ ] The key file is readable only by the gate, and its location is documented.
 
 ### Exercise
 
