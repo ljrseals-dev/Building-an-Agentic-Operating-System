@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: book
+title: "Building an Agentic Operating System: A Kernel for Reliable AI Agents"
+version: "0.5.0"
+date-released: "2026-12-06"
+authors:
+  - family-names: "Seals"
+    given-names: "Lewis James"
+    name-suffix: "Jr"
+  - family-names: "Seals"
+    given-names: "Laila Star"
+abstract: >-
+  A specification-first guide to building reliable AI agents: ten invariants,
+  a four-layer kernel (prompt, tools, harness, evaluator), three process types,
+  contracts, escalation, a code-enforced approval gate, and agent memory.
+  Draft 005; chapters 10-14 and appendices B-E are not yet included.
+keywords:
+  - agents
+  - evaluation
+  - large language models
+  - AI safety
+  - prompt injection
+  - software engineering
+repository-code: "https://github.com/ljrseals-dev/Agentic-OS"

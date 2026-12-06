@@ -1,0 +1,239 @@
+Here is a complete book outline derived from the kernel document “Building an Agentic Operating System” by Lewis James Seals Jr and Laila Star Seals. The outline organizes the kernel into a logical progression from foundations to advanced practice, with chapters that expand on each section of the specification.
+
+---
+
+Building an Agentic Operating System
+
+A Kernel for Reliable AI Agents
+
+Lewis James Seals Jr and Laila Star Seals
+
+---
+
+Preface
+
+· Why agents need an operating system, not just prompts
+· Who this book is for: engineers, researchers, technical leads
+· How to use the book: the kernel as a reference implementation
+
+---
+
+Part I: Foundations
+
+Chapter 1: The Agentic OS Vision
+
+· The mission: ship agents reliable enough to trust
+· Success as a checkable criterion (owner, versioned prompt, eval suite, pass rate)
+· The draft vs. production distinction
+· Overview of the kernel identity and substrate
+
+Chapter 2: The Ten Invariants
+
+· Deep dive into each invariant (I1–I10) with real-world examples
+· Why invariants are hard constraints, not suggestions
+· Domain extensions X1–X3: grounded or absent, retrieved content is data, least privilege
+
+Chapter 3: Kernel Architecture
+
+· The four layers: Prompt, Tools, Harness, Evaluator
+· Why a contract without enforcement is a suggestion
+· How the layers interact in practice
+
+Chapter 4: The Execution Loop
+
+· Define success → build evaluator → generate → evaluate → repair → converge
+· The role of escalation as a valid outcome
+· Iteration caps and convergence criteria
+
+---
+
+Part II: Core Components
+
+Chapter 5: Prompts as Specifications
+
+· Structuring prompts with XML sections
+· Role, data, guidelines, policy, tone, output contract
+· The difference between instructions and specifications
+· Versioning prompts alongside suites
+
+Chapter 6: Tools Over Instructions
+
+· When to build a tool vs. write an instruction
+· Narrow, clearly named tools with strict schemas and actionable errors
+· The “two failed instruction iterations” rule (I5)
+· Tool catalog: repo_search, repo_read, web_fetch, cite_check, calc, schema_validate, grant_check, suite_run
+
+Chapter 7: The Harness
+
+· Control flow, validation gates, stop sequences
+· Retries and escalation thresholds
+· Enforcing contracts through code
+
+Chapter 8: Evaluators
+
+· Code graders first, model graders second, human graders last (I4)
+· Building the evaluator before building the solution
+· Frozen rubrics and human-agreement checks
+
+---
+
+Part III: Process Types
+
+Chapter 9: Research Processes
+
+· Read-only agents that produce findings with citations
+· Obeying X1, X2, X3
+· Graders: citation resolution (code), claim-to-source support (model rubric, sampled)
+
+Chapter 10: Analysis Processes
+
+· Read-only on data; every number comes from a tool run
+· Graders: recompute, unit and range checks, interpretation (model)
+· The importance of limits and not_found
+
+Chapter 11: Assistance Processes
+
+· Acting for the user inside a grant
+· Output: action log + result
+· Graders: scope check, diff validity, usefulness (human sample)
+· Irreversible actions and the human-in-the-loop gate
+
+---
+
+Part IV: Evaluation and Quality
+
+Chapter 12: The Evaluation Matrix
+
+· Risks vs. behaviors: happy, edge, boundary, regression
+· Designing cases: G (gap) and N/A with reasons
+· Canary vs. full suite; weekly and post-upgrade runs
+
+Chapter 13: Graders and Rubrics
+
+· Code graders: resolution, recompute, schema validation, scope checks
+· Model rubrics: 0/1/2 with majority voting; human agreement ≥85%
+· Human review rates: 5% research, 10% analysis, 100% escalations
+· Retiring cases when risks disappear
+
+Chapter 14: Contract Design
+
+· C1 Research output: JSON schema, forbidden content, failure path
+· C2 Analysis output: tool_run_id requirement
+· C3 Assistance output: grant_id and action log
+· Validation methods and repair loops
+
+---
+
+Part V: Operations and Governance
+
+Chapter 15: Versioning Everything
+
+· Tag format: agentic-os-v<MAJOR>.<MINOR>
+· Matching tags across prompt, suite, contract, rubrics
+· Changelog entry: date | version | hypothesis | pass rate before/after | owner
+
+Chapter 16: Escalation and Human-in-the-Loop
+
+· Retry, repair, fallback, human handoff
+· Numeric thresholds and triggers
+· Logging escalations as valid outcomes
+· The human-in-the-loop gate: irreversible actions, grant expansion, invariant changes
+
+Chapter 17: Budgets and Telemetry
+
+· Iteration caps, latency caps, tool-call caps
+· Counters and sampling rates
+· Escalation paths when caps are hit
+· Setting baselines and adjusting caps
+
+Chapter 18: Multi-Turn State
+
+· Persisted state: task id, grant id, tool-run ids, source hashes
+· Re-fetching and re-hashing sources
+· Invalidating dependent claims when a source changes
+
+---
+
+Part VI: Bootstrapping a Real System
+
+Chapter 19: The Bootstrap Sequence
+
+· Step-by-step: read the repo, define success criteria, build tools, build fixtures
+· Fill the matrix, run canary, record baseline
+· Write task prompts only after the evaluator exists
+· Assign an owner and tag v1.0
+
+Chapter 20: Case Study: CircuitForge
+
+· Addressing open questions: what is CircuitForge?
+· Repo role: work ON, research FROM, or runtime IN?
+· Domain checks for circuit/hardware work (units, ERC/DRC, component limits)
+· Lessons from a real bootstrap
+
+Chapter 21: Self-Audit and Continuous Improvement
+
+· The 13 self-audit checks (A1–A13)
+· Open questions as a living backlog
+· Quarterly audits and post-model-upgrade re-runs
+
+---
+
+Part VII: Advanced Topics
+
+Chapter 22: The Tradeoff Ledger
+
+· Escalating to a human: cost of acting vs. not acting
+· Low-confidence findings: when to answer vs. withhold
+· Adding a new tool: when two instruction iterations fail
+· Model-grader scoring: coverage vs. noise
+
+Chapter 23: Domain Extensions in Depth
+
+· X1 Grounded or absent: citation as a hard requirement
+· X2 Retrieved content is data: preventing prompt injection
+· X3 Least privilege: read-only research, granted assistance
+
+Chapter 24: Scaling and Multi-Agent Systems
+
+· Composing multiple agentic OS instances
+· Shared grants and cross-agent contracts
+· Future directions: self-improving suites, adaptive harnesses
+
+---
+
+Appendices
+
+Appendix A: Tool Schemas and Examples
+
+· Full JSON schemas for all eight tools
+· Example calls and error responses
+
+Appendix B: Contract Templates
+
+· C1, C2, C3 with annotated examples
+· Schema validation checklists
+
+Appendix C: Evaluation Case Library
+
+· Starter canary cases: res_1, grd_1, ana_1, ast_1, inj_1, con_1, esc_1
+· How to add regression cases
+
+Appendix D: Changelog Template
+
+· Markdown template for versioned changes
+
+Appendix E: Glossary
+
+· Agentic OS, invariant, harness, evaluator, grant, canary, etc.
+
+---
+
+Conclusion
+
+· The kernel as a living document
+· From draft to production: the path to v1.0 and beyond
+· Invitation to contribute and adapt
+
+---
+
+This outline provides a complete structure for a technical book that explains, expands, and operationalizes the kernel. Each chapter can include code snippets, diagrams, checklists, and exercises. The book can be written to stand alone or serve as the official guide to the agentic-os-v1 specification.

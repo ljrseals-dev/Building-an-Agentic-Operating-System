@@ -1,0 +1,20 @@
+{
+  "title": "Building an Agentic Operating System: A Kernel for Reliable AI Agents",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "<p>A specification-first guide to building reliable AI agents: ten invariants, a four-layer kernel (prompt, tools, harness, evaluator), three process types, contracts, escalation, a code-enforced approval gate, and agent memory.</p><p><strong>Draft 005.</strong> Chapters 10&ndash;14 and Appendices B&ndash;E are not yet included. Pass rates cited come from test-double agents, not a real model.</p>",
+  "creators": [
+    {"name": "Seals, Lewis James, Jr"},
+    {"name": "Seals, Laila Star"}
+  ],
+  "version": "0.5.0",
+  "publication_date": "2026-12-06",
+  "language": "eng",
+  "keywords": ["agents", "evaluation", "large language models", "AI safety", "prompt injection"],
+  "access_right": "open",
+  "related_identifiers": [
+    {"relation": "isSupplementedBy", "identifier": "https://github.com/ljrseals-dev/Agentic-OS", "scheme": "url"},
+    {"relation": "isSupplementedBy", "identifier": "https://github.com/ljrseals-dev/Agentic-OS-Gate", "scheme": "url"},
+    {"relation": "isSupplementedBy", "identifier": "https://github.com/ljrseals-dev/hierarchical-memory-agent", "scheme": "url"}
+  ]
+}

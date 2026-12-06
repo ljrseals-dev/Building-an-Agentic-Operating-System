@@ -1,0 +1,220 @@
+Incidentals
+
+Front Matter and Back Matter for Building an Agentic Operating System
+
+---
+
+Half-Title
+
+BUILDING AN AGENTIC OPERATING SYSTEM
+
+---
+
+Title Page
+
+BUILDING AN AGENTIC OPERATING SYSTEM
+
+A Kernel for Reliable AI Agents
+
+Lewis James Seals Jr
+Laila Star Seals
+
+agentic-os-v1.0
+
+---
+
+Copyright
+
+Copyright © 2026 by Lewis James Seals Jr and Laila Star Seals.
+
+All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means—electronic, mechanical, photocopying, recording, or otherwise—without the prior written permission of the authors, except for brief quotations in a review or scholarly work.
+
+The kernel specification agentic-os-v1 is released for use and adaptation under the terms stated in the kernel document. The prose of this book is the authors' own.
+
+Edition: First
+Kernel version referenced: agentic-os-v1.0
+Suite version referenced: agentic-os-v1.0
+Contract versions referenced: C1, C2, C3 (agentic-os-v1.0)
+
+Disclaimer: This book describes a specification and a set of engineering practices. It does not warrant that any agent built against the kernel will be correct, safe, or fit for a particular purpose. The kernel is a frame; the application is the reader's responsibility. The authors accept no liability for actions taken by agents built using this material.
+
+Trademarks: Any trademarks mentioned are the property of their respective owners and are used for identification only.
+
+ISBN: [to be assigned]
+Library of Congress Control Number: [to be assigned]
+
+Published by [Publisher Name]
+[Publisher Address]
+
+Printed in the United States of America
+10 9 8 7 6 5 4 3 2 1
+
+---
+
+Dedication
+
+For everyone who has watched an agent fail and could not say why—
+and for everyone who decided that was not good enough.
+
+---
+
+Epigraph
+
+"A contract without enforcement is a suggestion."
+
+— the kernel, <kernel_architecture>
+
+"Absent any one of these, the system is a draft."
+
+— the kernel, <mission>
+
+"Escalation is a valid outcome, not a failure."
+
+— the kernel, <escalation>
+
+---
+
+Table of Contents
+
+Preface
+
+Part I: Foundations
+
+1. The Agentic OS Vision
+2. The Ten Invariants
+3. Kernel Architecture
+4. The Execution Loop
+
+Part II: Core Components
+
+5. Prompts as Specifications
+6. Tools Over Instructions
+7. The Harness
+8. Evaluators
+
+Part III: Process Types
+
+9. Research Processes
+10. Analysis Processes
+11. Assistance Processes
+
+Part IV: Evaluation and Quality
+
+12. The Evaluation Matrix
+13. Graders and Rubrics
+14. Contract Design
+
+Part V: Operations and Governance
+
+15. Versioning Everything
+16. Escalation and Human-in-the-Loop
+17. Budgets and Telemetry
+18. Multi-Turn State
+
+Part VI: Bootstrapping a Real System
+
+19. The Bootstrap Sequence
+20. Case Study: CircuitForge
+21. Self-Audit and Continuous Improvement
+
+Part VII: Advanced Topics
+
+22. The Tradeoff Ledger
+23. Domain Extensions in Depth
+24. Scaling and Multi-Agent Systems
+
+Conclusion
+
+Appendices
+A. Tool Schemas and Examples
+B. Contract Templates
+C. Evaluation Case Library
+D. Changelog Template
+E. Glossary
+
+---
+
+Acknowledgments
+
+This book began as a specification and became a book only because the specification refused to stay small.
+
+We thank the engineers who read early drafts of the kernel and told us, bluntly, where it was wrong. Their objections became invariants. We thank the reviewers who ran the matrix on their own systems and reported the gaps; the gap column in Chapter 12 is partly theirs. We thank the people who built fixtures before they built prompts, and who proved, case by case, that evaluation-first is not a delay but an acceleration.
+
+We thank the maintainers of open tooling and open standards whose work made the deterministic-first principle practical. We thank the teams who logged their escalations and shared them; every escalation is a case, and their cases made the suite stronger.
+
+L.J.S. thanks [personal acknowledgments].
+L.S.S. thanks [personal acknowledgments].
+
+Any errors that remain are ours. The kernel is a living document; this book is a snapshot of it at v1.0, and the open questions in the back matter are an invitation to correct us.
+
+---
+
+A Note on the Kernel
+
+The kernel document agentic-os-v1 is reproduced and expanded in this book but is not replaced by it. The kernel is the authority; the book is the commentary. Where the book and the kernel differ, the kernel wins. Where the kernel is silent, the book offers practice, not doctrine.
+
+The kernel is tagged agentic-os-v1.0. Its self-audit flags one open item—the owner is UNASSIGNED—and several domain questions about CircuitForge. Those flags are reproduced in this book as they appear in the kernel, because a specification that hides its gaps is less trustworthy than one that names them.
+
+Readers who wish to use the kernel should treat the tag as a version, not a compliment. A system that claims compliance without matching prompt, suite, and contract tags is a draft. The book's chapters on bootstrapping (Part VI) and versioning (Chapter 15) explain how to move from draft to system.
+
+---
+
+How to Read This Book
+
+The book has three reading paths.
+
+The practitioner's path reads Part I, then Part VI (the bootstrap), then returns to Parts II–V as needed. This path gets a working system fastest: it builds the evaluator and the suite before writing the prompts, which is the kernel's central discipline.
+
+The architect's path reads Part I, Part II, and Part VII. This path is for readers designing a multi-process or multi-agent system, where the contracts and the evaluation matrix are the load-bearing artifacts.
+
+The auditor's path reads Part IV, Part V, and Chapter 21. This path is for readers assessing whether an existing system is a draft or a system, and for readers preparing a quarterly audit.
+
+Every chapter ends with an exercise. The exercises are not optional. The kernel's mission is a conjunction of artifacts; the exercises are how the reader produces them. A reader who finishes the book without the artifacts has read a book. A reader who finishes with them has started a system.
+
+---
+
+About the Authors
+
+Lewis James Seals Jr writes about agent systems, evaluation, and the engineering discipline that makes AI outputs governable. He is concerned with the gap between what agents appear to do and what they can be shown to do, and with the tools—evaluators, harnesses, contracts—that close it.
+
+Laila Star Seals writes about verification, governance, and the design of systems that know their own limits. Her work focuses on the deterministic-first principle: the idea that what can be checked by code must be checked by code, and that the remaining judgments should be named, sampled, and calibrated.
+
+Together they wrote the agentic-os-v1 kernel and this book, which expands it. They can be reached at [contact information to be supplied by publisher].
+
+---
+
+Back Matter
+
+Colophon
+
+Set in [typeface]. Composed in Markdown and rendered to print. The kernel excerpts are reproduced verbatim from agentic-os-v1.0. Diagrams, where present, are original. The book's internal cross-references use chapter numbers and kernel section names rather than page numbers, so that the book remains usable across editions.
+
+A Note on Versions
+
+This book references agentic-os-v1.0. When the kernel's major version changes, this book's references may no longer match. The changelog template in Appendix D is the reader's tool for tracking the difference: every change is dated, versioned, hypothesized, and measured. Readers who adapt the kernel should keep their own changelog, and should treat this book as a v1.0 snapshot rather than a permanent authority.
+
+Errata and Open Questions
+
+The kernel's open questions are reproduced here as the book's open questions, because the book inherits them:
+
+1. Owner. UNASSIGNED. Name one person before v1.0 ships (I8).
+2. CircuitForge. Not read. What is it, and what languages and file types?
+3. Repo role. Work ON, research FROM, or runtime IN? This sets the grants.
+4. Domain checks. If circuit/hardware, ERC/DRC and component limits belong in the analysis graders; none are written yet.
+5. Caps. Latency, cost, and volume are placeholders until a baseline run.
+6. Approval. Irreversible-action approval: one named approver or a delegate list?
+
+Corrections, counterexamples, and new cases are welcome. The kernel improves when its gaps are reported, and the book improves when its commentary is corrected.
+
+Index
+
+(An index is provided in the print edition. Entries include: agentic OS, assistance process, canary, changelog, code grader, contract, deterministic-first, drift, escalation, evaluator, execution loop, grant, harness, human-in-the-loop gate, invariant, matrix, model grader, multi-turn state, owner, prompt, regression case, research process, sample rate, schema validation, suite, telemetry, tool, tool_run_id, tradeoff ledger, version tag, X1, X2, X3.)
+
+Also from the Authors
+
+· The Evaluation-First Handbook (forthcoming)
+· Contracts for Agents: Schemas, Gates, and Handoffs (forthcoming)
+
+---
+
+End of incidentals.
