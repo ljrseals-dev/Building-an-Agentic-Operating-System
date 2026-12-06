@@ -5,55 +5,47 @@
 <h1 align="center">Building an Agentic Operating System</h1>
 <p align="center"><em>A Kernel for Reliable AI Agents</em></p>
 <p align="center"><strong>Lewis James Seals Jr</strong> &nbsp;·&nbsp; <strong>Laila Star Seals</strong></p>
-<p align="center">A father–daughter collaboration &nbsp;·&nbsp; Draft 005 &nbsp;·&nbsp; 2026-12-06</p>
+<p align="center">A father–daughter collaboration &nbsp;·&nbsp; First edition &nbsp;·&nbsp; Release: TBA, early 2027</p>
 
 ---
 
-## What this is
+## About the book
 
-A book that expands the **agentic-os-v1** kernel: a specification that turns agent development from craft into engineering. Its test for trust is four artifacts: a **named owner**, a **versioned prompt**, a **runnable eval suite**, and a **recorded pass rate**. Without all four, an agent is a draft.
+A specification-first guide to building AI agents you can trust. It expands the **agentic-os-v1** kernel, whose test for trust is four artifacts: a **named owner**, a **versioned prompt**, a **runnable eval suite**, and a **recorded pass rate**.
 
-The book covers the ten invariants, the four-layer architecture (Prompt, Tools, Harness, Evaluator), the research / analysis / assistance process types, contracts, escalation, a code-enforced approval gate, and agent memory.
+Inside: ten invariants, the four-layer architecture (Prompt, Tools, Harness, Evaluator), research / analysis / assistance process types, contracts, escalation, a code-enforced approval gate, and agent memory as an attack surface. 26 chapters, 5 appendices, 6 diagrams, about 30,000 words, 172 pages at 6×9 in.
 
-## Status: draft, and it says so
+## Publication files (Kindle Direct Publishing)
 
-This is **draft 005**, not v1.0. The manuscript itself is marked partial:
-
-- Chapters 10–14, the end of Chapter 9 and the start of Chapter 15 are not in this draft (see the gap markers in the text).
-- Appendices B–E are missing.
-- Sections tagged **[NEW DRAFT]** were written during review and await the authors' approval.
-- The kernel's owner is still unassigned, and no real-model pass rate is recorded. Every pass rate in the book comes from test doubles.
-
-The book holds itself to its own standard, so the repo does too.
+| File | Use |
+|---|---|
+| `kdp/paperback-interior-6x9.pdf` | Paperback interior, 6×9 in, fonts embedded |
+| `kdp/paperback-cover-wrap.pdf` | Full-wrap paperback cover (back, spine, front), sized to the page count |
+| `kdp/ebook.epub` | Kindle eBook manuscript (passes EPUBCheck) |
+| `kdp/ebook-cover-1600x2560.png` | eBook cover |
+| `kdp/manuscript.docx` | Editable Word version |
+| `kdp/KDP-LISTING.md` | Title, description, keywords, categories, specs |
+| `kdp/PRE-PUBLISH-CHECKLIST.md` | What the authors must still decide or supply |
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `manuscript/building-an-agentic-operating-system-draft-005.md` | The assembled manuscript (canonical) |
-| `manuscript/outline.txt` | Book outline |
-| `manuscript/front-and-back-matter-incidentals.txt` | Copyright page, dedication, epigraph, acknowledgments, author notes, colophon |
-| `figures/` | Kernel diagrams K1–K9 (PNG) and the combined PDF |
-| `cover/` | Cover art: `cover.svg` (source), `cover.png` (1600×2560) |
+| `manuscript/book.md` | The assembled first-edition manuscript |
+| `manuscript/matter/` | Copyright, dedication, epigraph, acknowledgments, notes, author bios |
+| `manuscript/source/` | Earlier drafts and the outline, kept for provenance |
+| `manuscript/restored-source/` | Chapters restored from the authors' earlier full text |
+| `figures/` | Kernel diagrams K1–K9 and the combined PDF |
+| `cover/` | Cover source (`cover.svg`) and renders |
+| `scripts/` | `build_all.sh` rebuilds every file above |
+| `CHANGES.md` | Every edit made to produce this edition, for author approval |
 | `CITATION.cff`, `.zenodo.json` | Citation and Zenodo release metadata |
 
-## Figures
-
-| | |
-|---|---|
-| K1 | [Four-layer kernel](figures/K1-four-layer-kernel.png) |
-| K2 | [Execution loop](figures/K2-execution-loop.png) |
-| K3 | [Gate: order of checks](figures/K3-gate-order-of-checks.png) |
-| K4 | [Elevation state machine](figures/K4-elevation-state-machine.png) |
-| K5 | [Draft-to-system ladder](figures/K5-draft-to-system-ladder.png) |
-| K6 | [Trust boundaries](figures/K6-trust-boundaries.png) |
-| K7 | [Tool catalog](figures/K7-tool-catalog.png) |
-| K8 | [MCP-1 blocks](figures/K8-mcp1-blocks.png) |
-| K9 | [Evaluation matrix](figures/K9-evaluation-matrix.png) |
+Rebuild: `scripts/build_all.sh` (needs pandoc, XeLaTeX, librsvg, poppler, ImageMagick; fonts Crimson Text, Inter, DejaVu Sans Mono).
 
 ## Reference implementations
 
-Pinned to the commits the text was written against (from the manuscript's preface):
+Pinned to the commits the text was written against:
 
 - [`ljrseals-dev/Agentic-OS`](https://github.com/ljrseals-dev/Agentic-OS), commit `c8b3913`: offline, fixture-backed evaluation suite.
 - [`ljrseals-dev/Agentic-OS-Gate`](https://github.com/ljrseals-dev/Agentic-OS-Gate), commit `4f1163c`: code-enforced approval gate.
@@ -65,32 +57,28 @@ Pinned to the commits the text was written against (from the manuscript's prefac
 
 **Laila Star Seals** writes about verification, governance, and the design of systems that know their own limits. Her work centres on the deterministic-first principle: what can be checked by code must be checked by code.
 
-Together they wrote the kernel and this book.
+Together, as father and daughter, they wrote the kernel and this book.
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Releases are archived on [Zenodo](https://zenodo.org) once the repository is connected (see below).
+See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Releases are archived on Zenodo once the repository is connected: sign in at zenodo.org with GitHub, switch this repository on, then publish a GitHub release tagged `v1.0.0`.
 
 ## Credits and vendor citations
 
-This repository was assembled with the following third-party products and services. Each remains the property of its owner and is credited for identification.
+Third-party products and services used to produce this repository. Each remains the property of its owner and is credited for identification.
 
 | Vendor / project | Used for | Link |
 |---|---|---|
-| Anthropic, Claude | Assistance with repository assembly, cover art, and metadata drafting. Authors review and own all content. | <https://www.anthropic.com> · prompting guidance: <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview> |
-| GitHub | Hosting, release tagging, "Cite this repository" | <https://github.com> |
-| Zenodo (CERN) | Archiving and DOI minting for tagged releases | <https://zenodo.org> |
+| Anthropic, Claude | Assistance with repository assembly, cover art, typesetting scripts and metadata. The authors review and own all content. | <https://www.anthropic.com> |
+| Amazon Kindle Direct Publishing | Paperback and eBook publishing | <https://kdp.amazon.com> |
+| GitHub | Hosting, releases, "Cite this repository" | <https://github.com> |
+| Zenodo (CERN) | Archiving and DOI for tagged releases | <https://zenodo.org> |
 | Citation File Format | `CITATION.cff` specification | <https://citation-file-format.github.io> |
-| Inter (Rasmus Andersson) | Typeface in the cover art; SIL Open Font License | <https://rsms.me/inter/> |
-| librsvg (GNOME) | Rendering `cover.svg` to PNG | <https://gitlab.gnome.org/GNOME/librsvg> |
+| Pandoc (John MacFarlane) | Markdown to EPUB, DOCX and LaTeX | <https://pandoc.org> |
+| XeLaTeX / TeX Live | Print-ready PDF typesetting | <https://tug.org/texlive/> |
+| EPUBCheck (W3C) | EPUB validation | <https://www.w3.org/publishing/epubcheck/> |
+| Inter (Rasmus Andersson) | Cover and headings typeface; SIL Open Font License | <https://rsms.me/inter/> |
+| Crimson Text (Sebastian Kosch) | Interior body typeface; SIL Open Font License | <https://fonts.google.com/specimen/Crimson+Text> |
+| librsvg (GNOME) | Rendering cover SVG to PNG and PDF | <https://gitlab.gnome.org/GNOME/librsvg> |
 
-## Publishing to GitHub and Zenodo
-
-1. Create an empty repository on github.com and upload the contents of this folder.
-2. Sign in at zenodo.org with GitHub and switch this repository **on** under *GitHub* settings.
-3. On GitHub, create a release tagged `v0.5.0`. Zenodo archives it and issues a DOI.
-4. Add the DOI to `CITATION.cff` and this README, then commit.
-
-Before the first release, decide the **license** (see `LICENSE`) and add ORCID iDs for both authors if you want them in the record.
-
-© 2026 Lewis James Seals Jr and Laila Star Seals. All rights reserved unless a license is added.
+© 2026 Lewis James Seals Jr and Laila Star Seals. All rights reserved unless a license is added (see `LICENSE`).

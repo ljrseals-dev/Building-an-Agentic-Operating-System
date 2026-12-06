@@ -1,0 +1,6 @@
+body{font-family:serif;line-height:1.45;margin:0 .6em}
+h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid}
+h1{font-size:1.7em;margin-top:2em} h2{font-size:1.45em;margin-top:1.6em} h3{font-size:1.15em}
+pre,code{font-family:monospace;font-size:.82em} pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:.6em}
+table{border-collapse:collapse;width:100%;font-size:.85em} th,td{border:1px solid #bbb;padding:.3em;vertical-align:top}
+blockquote{margin:1em 1.2em;font-style:italic}

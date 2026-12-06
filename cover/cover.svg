@@ -20,7 +20,7 @@
 
   <!-- top rail -->
   <g font-family="Inter, sans-serif" fill="#8FA3C8" font-size="30" letter-spacing="8">
-    <text x="120" y="150">AGENTIC-OS · DRAFT 005</text>
+    <text x="120" y="150">AGENTIC-OS-V1.0</text>
     <text x="1480" y="150" text-anchor="end">KERNEL SPECIFICATION</text>
   </g>
   <line x1="120" y1="190" x2="1480" y2="190" stroke="#8FA3C8" stroke-opacity=".35" stroke-width="2"/>
@@ -69,11 +69,11 @@
 
 
   <!-- layer labels (inside top-left corner of each layer) -->
-  <g font-family="Inter, sans-serif" font-size="24" letter-spacing="5" font-weight="600">
-    <text x="330" y="545" fill="#3DD6C6">EVALUATOR</text>
-    <text x="450" y="665" fill="#7FA8FF">HARNESS</text>
-    <text x="570" y="785" fill="#C7B3FF">TOOLS</text>
-    <text x="690" y="905" fill="#F5B544">PROMPT</text>
+  <g font-family="Inter, sans-serif" font-size="24" letter-spacing="5" font-weight="600" text-anchor="end">
+    <text x="1275" y="545" fill="#3DD6C6">EVALUATOR</text>
+    <text x="1155" y="665" fill="#7FA8FF">HARNESS</text>
+    <text x="1035" y="785" fill="#C7B3FF">TOOLS</text>
+    <text x="915" y="905" fill="#F5B544">PROMPT</text>
   </g>
 
   <!-- title block -->
