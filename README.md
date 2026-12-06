@@ -61,7 +61,7 @@ Together, as father and daughter, they wrote the kernel and this book.
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Releases are archived on Zenodo once the repository is connected: sign in at zenodo.org with GitHub, switch this repository on, then publish a GitHub release tagged `v1.0.0`.
+See [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Zenodo release preparation is documented in [`zenodo/SUBMISSION-GATE.md`](zenodo/SUBMISSION-GATE.md) and [`zenodo/RELEASE-CHECKLIST.md`](zenodo/RELEASE-CHECKLIST.md). **No release is authorized yet:** the authors must approve the manuscript changes, resolve the publication rights/license and actual publication date, and complete the author checklist before enabling the repository in Zenodo and creating a GitHub release. The Zenodo metadata template is intentionally non-depositable until those decisions are made.
 
 ## Credits and vendor citations
 
